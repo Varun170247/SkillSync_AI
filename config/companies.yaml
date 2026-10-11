@@ -1,0 +1,77 @@
+greenhouse:
+  - name: GitLab
+    board_token: gitlab
+    enabled: true
+  - name: Twilio
+    board_token: twilio
+    enabled: true
+  - name: MongoDB
+    board_token: mongodb
+    enabled: true
+  - name: Datadog
+    board_token: datadog
+    enabled: true
+  - name: Mozilla
+    board_token: mozilla
+    enabled: true
+  - name: Okta
+    board_token: okta
+    enabled: true
+  - name: Airbnb
+    board_token: airbnb
+    enabled: true
+  - name: Brex
+    board_token: brex
+    enabled: true
+  - name: Cloudflare
+    board_token: cloudflare
+    enabled: true
+  - name: Coinbase
+    board_token: coinbase
+    enabled: true
+  - name: Elastic
+    board_token: elastic
+    enabled: true
+  - name: Figma
+    board_token: figma
+    enabled: true
+  - name: Intercom
+    board_token: intercom
+    enabled: true
+  - name: Stripe
+    board_token: stripe
+    enabled: true
+  - name: Zscaler
+    board_token: zscaler
+    enabled: true
+  - name: Roblox
+    board_token: roblox
+    enabled: true
+  - name: Samsara
+    board_token: samsara
+    enabled: true
+  - name: Pinterest
+    board_token: pinterest
+    enabled: true
+  - name: Lyft
+    board_token: lyft
+    enabled: true
+
+lever:
+  - name: Lever
+    site: lever
+    enabled: true
+  - name: Spotify
+    site: spotify
+    enabled: true
+
+scraped:
+  - name: WeWorkRemotely (Full-Stack)
+    career_url: https://weworkremotely.com/categories/remote-full-stack-programming-jobs
+    enabled: true
+  - name: WeWorkRemotely (DevOps & SysAdmin)
+    career_url: https://weworkremotely.com/categories/remote-devops-sysadmin-jobs
+    enabled: true
+  - name: WeWorkRemotely (Back-End)
+    career_url: https://weworkremotely.com/categories/remote-back-end-programming-jobs
+    enabled: true
