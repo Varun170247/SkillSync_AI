@@ -56,6 +56,285 @@ greenhouse:
   - name: Lyft
     board_token: lyft
     enabled: true
+  - name: Reddit
+    board_token: reddit
+    enabled: true
+  - name: DoorDash
+    board_token: doordash
+    enabled: true
+  - name: Robinhood
+    board_token: robinhood
+    enabled: true
+  - name: Block
+    board_token: block
+    enabled: true
+  - name: Discord
+    board_token: discord
+    enabled: true
+  - name: HashiCorp
+    board_token: hashicorp
+    enabled: true
+  - name: Scale AI
+    board_token: scaleai
+    enabled: true
+  - name: Asana
+    board_token: asana
+    enabled: true
+  - name: Carta
+    board_token: carta
+    enabled: true
+  - name: Chime
+    board_token: chime
+    enabled: true
+  - name: Checkr
+    board_token: checkr
+    enabled: true
+  - name: Grammarly
+    board_token: grammarly
+    enabled: true
+  - name: Gusto
+    board_token: gusto
+    enabled: true
+  - name: Instacart
+    board_token: instacart
+    enabled: true
+  - name: Plaid
+    board_token: plaid
+    enabled: true
+  - name: Rippling
+    board_token: rippling
+    enabled: true
+  - name: Snap
+    board_token: snapchat
+    enabled: true
+  - name: SoFi
+    board_token: sofi
+    enabled: true
+  - name: Unity
+    board_token: unity3d
+    enabled: true
+  - name: Zapier
+    board_token: zapier
+    enabled: true
+  - name: Box
+    board_token: box
+    enabled: true
+  - name: Cloudera
+    board_token: cloudera
+    enabled: true
+  - name: Couchbase
+    board_token: couchbase
+    enabled: true
+  - name: Confluent
+    board_token: confluent
+    enabled: true
+  - name: Cruise
+    board_token: cruise
+    enabled: true
+  - name: dbt Labs
+    board_token: dbtlabs
+    enabled: true
+  - name: Fivetran
+    board_token: fivetran
+    enabled: true
+  - name: Gong
+    board_token: gong
+    enabled: true
+  - name: LaunchDarkly
+    board_token: launchdarkly
+    enabled: true
+  - name: Miro
+    board_token: miro
+    enabled: true
+  - name: Neo4j
+    board_token: neo4j
+    enabled: true
+  - name: Netlify
+    board_token: netlify
+    enabled: true
+  - name: PagerDuty
+    board_token: pagerduty
+    enabled: true
+  - name: Postman
+    board_token: postman
+    enabled: true
+  - name: Pure Storage
+    board_token: purestorage
+    enabled: true
+  - name: Qualtrics
+    board_token: qualtrics
+    enabled: true
+  - name: Ramp
+    board_token: ramp
+    enabled: true
+  - name: Segment
+    board_token: segment
+    enabled: true
+  - name: SentinelOne
+    board_token: sentinelone
+    enabled: true
+  - name: Snyk
+    board_token: snyk
+    enabled: true
+  - name: Splunk
+    board_token: splunk
+    enabled: true
+  - name: Starburst
+    board_token: starburst
+    enabled: true
+  - name: Sumo Logic
+    board_token: sumologic
+    enabled: true
+  - name: ThoughtSpot
+    board_token: thoughtspot
+    enabled: true
+  - name: Toast
+    board_token: toast
+    enabled: true
+  - name: Vercel
+    board_token: vercel
+    enabled: true
+  - name: Wiz
+    board_token: wiz
+    enabled: true
+  - name: Workato
+    board_token: workato
+    enabled: true
+  - name: Yext
+    board_token: yext
+    enabled: true
+  - name: Zoom
+    board_token: zoom
+    enabled: true
+  - name: Cockroach Labs
+    board_token: cockroachlabs
+    enabled: true
+  - name: DataRobot
+    board_token: datarobot
+    enabled: true
+  - name: Klaviyo
+    board_token: klaviyo
+    enabled: true
+  - name: Iterable
+    board_token: iterable
+    enabled: true
+  - name: Braze
+    board_token: braze
+    enabled: true
+  - name: Branch
+    board_token: branch
+    enabled: true
+  - name: Affirm
+    board_token: affirm
+    enabled: true
+  - name: Blend
+    board_token: blend
+    enabled: true
+  - name: Addepar
+    board_token: addepar
+    enabled: true
+  - name: Benchling
+    board_token: benchling
+    enabled: true
+  - name: Tempus
+    board_token: tempus
+    enabled: true
+  - name: Veeva
+    board_token: veevasystems
+    enabled: true
+  - name: Ro
+    board_token: ro
+    enabled: true
+  - name: Noom
+    board_token: noom
+    enabled: true
+  - name: Oscar
+    board_token: oscar
+    enabled: true
+  - name: Doximity
+    board_token: doximity
+    enabled: true
+  - name: One Medical
+    board_token: onemedical
+    enabled: true
+  - name: Modern Health
+    board_token: modernhealth
+    enabled: true
+  - name: Spring Health
+    board_token: springhealth
+    enabled: true
+  - name: Lyra Health
+    board_token: lyrahealth
+    enabled: true
+  - name: Calm
+    board_token: calm
+    enabled: true
+  - name: Duolingo
+    board_token: duolingo
+    enabled: true
+  - name: Coursera
+    board_token: coursera
+    enabled: true
+  - name: Udemy
+    board_token: udemy
+    enabled: true
+  - name: Quizlet
+    board_token: quizlet
+    enabled: true
+  - name: Chegg
+    board_token: chegg
+    enabled: true
+  - name: Guild
+    board_token: guildeducation
+    enabled: true
+  - name: Handshake
+    board_token: handshake
+    enabled: true
+  - name: Course Hero
+    board_token: coursehero
+    enabled: true
+  - name: MasterClass
+    board_token: masterclass
+    enabled: true
+  - name: Skillshare
+    board_token: skillshare
+    enabled: true
+  - name: Anthropic
+    board_token: anthropic
+    enabled: true
+  - name: Databricks
+    board_token: databricks
+    enabled: true
+  - name: Waymo
+    board_token: waymo
+    enabled: true
+  - name: Canonical
+    board_token: canonical
+    enabled: true
+  - name: Netskope
+    board_token: netskope
+    enabled: true
+  - name: Nuro
+    board_token: nuro
+    enabled: true
+  - name: Together AI
+    board_token: togetherai
+    enabled: true
+  - name: Mercury
+    board_token: mercury
+    enabled: true
+  - name: Cribl
+    board_token: cribl
+    enabled: true
+  - name: Tanium
+    board_token: tanium
+    enabled: true
+  - name: SingleStore
+    board_token: singlestore
+    enabled: true
+  - name: Squarespace
+    board_token: squarespace
+    enabled: true
 
 lever:
   - name: Lever
@@ -63,6 +342,18 @@ lever:
     enabled: true
   - name: Spotify
     site: spotify
+    enabled: true
+  - name: Atlassian
+    site: atlassian
+    enabled: true
+  - name: Eventbrite
+    site: eventbrite
+    enabled: true
+  - name: Netflix
+    site: netflix
+    enabled: true
+  - name: Quora
+    site: quora
     enabled: true
 
 scraped:
@@ -75,3 +366,7 @@ scraped:
   - name: WeWorkRemotely (Back-End)
     career_url: https://weworkremotely.com/categories/remote-back-end-programming-jobs
     enabled: true
+
+muse:
+  enabled: true
+  max_pages: 500

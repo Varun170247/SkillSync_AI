@@ -30,3 +30,11 @@ def test_lever_collector_uses_site_slug():
     result = LeverCollector(http, FakeLogger()).collect({"name": "Example", "site": "example"})
     assert result[0]["id"] == "abc"
     assert http.calls[0][0].endswith("/example")
+
+def test_muse_collector_queries_page():
+    from collectors.muse import MuseCollector
+    http = FakeHttp({'results': [{'id': 101, 'name': 'Software Engineer'}]})
+    result = MuseCollector(http, FakeLogger()).collect({'page': 2})
+    assert result['results'][0]['id'] == 101
+    assert http.calls[0][0].endswith('/jobs')
+    assert http.calls[0][1] == {'page': 2}

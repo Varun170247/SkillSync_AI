@@ -116,6 +116,41 @@ def run_analytics() -> None:
         )
         print_table("Workplace Type Distribution", ["Workplace Type", "Job Count", "Percentage"], cursor.fetchall())
 
+        # 5. Phase 5: Top Skill Co-occurrence / Combinations
+        cursor.execute(
+            """
+            SELECT 
+                s1.name || ' + ' || s2.name AS combination,
+                COUNT(*) AS co_occurrences
+            FROM job_skills js1
+            JOIN job_skills js2 ON js1.job_id = js2.job_id AND js1.skill_id < js2.skill_id
+            JOIN skills s1 ON js1.skill_id = s1.skill_id
+            JOIN skills s2 ON js2.skill_id = s2.skill_id
+            GROUP BY combination
+            ORDER BY co_occurrences DESC
+            LIMIT 10;
+            """
+        )
+        print_table("Top 10 Skill Combinations (Co-occurrence)", ["Skill Combination", "Job Co-occurrences"], cursor.fetchall())
+
+        # 6. Phase 5: Historical Snapshots & Observation Stability
+        cursor.execute(
+            """
+            SELECT 
+                s.name AS skill,
+                COUNT(DISTINCT j.job_id) AS current_jobs,
+                COUNT(DISTINCT sn.snapshot_id) AS historical_snapshots
+            FROM skills s
+            JOIN job_skills js ON s.skill_id = js.skill_id
+            JOIN jobs j ON js.job_id = j.job_id
+            LEFT JOIN job_snapshots sn ON j.job_id = sn.job_id
+            GROUP BY s.name
+            ORDER BY current_jobs DESC
+            LIMIT 10;
+            """
+        )
+        print_table("Skill Demand & Historical Snapshots", ["Skill", "Current Postings", "Snapshot Count"], cursor.fetchall())
+
 
 def main() -> None:
     load_dotenv(ROOT / ".env")

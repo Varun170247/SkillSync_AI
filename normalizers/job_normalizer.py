@@ -8,11 +8,25 @@ from typing import Any, Iterable
 from models.job import Job
 
 
-def _text(value: Any) -> str | None:
+import html
+
+
+def _text(value: Any, max_len: int = 1200) -> str | None:
     if value is None:
         return None
-    text = re.sub(r"<[^>]+>", " ", str(value))
-    return re.sub(r"\s+", " ", text).strip() or None
+    val_str = str(value)
+    # Remove script and style tags completely
+    val_str = re.sub(r"<style.*?</style>", " ", val_str, flags=re.DOTALL | re.IGNORECASE)
+    val_str = re.sub(r"<script.*?</script>", " ", val_str, flags=re.DOTALL | re.IGNORECASE)
+    # Strip remaining HTML tags
+    text = re.sub(r"<[^>]+>", " ", val_str)
+    # Unescape HTML entities
+    text = html.unescape(text)
+    # Collapse excess whitespace
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if not cleaned:
+        return None
+    return cleaned[:max_len] if len(cleaned) > max_len else cleaned
 
 
 def _summary(description: str | None, title: str, company: str) -> str:
@@ -103,8 +117,41 @@ def normalize_scraped(payload: dict[str, Any], company: str, collected_at: str) 
     return normalized
 
 
+def normalize_muse(payload: dict[str, Any], company: str | None, collected_at: str) -> list[Job]:
+    normalized = []
+    for item in payload.get("results", []):
+        jid = str(item.get("id", ""))
+        if not jid:
+            continue
+        title = item.get("name", "")
+        cname = (item.get("company") or {}).get("name") or company or "Unknown"
+        desc = _text(item.get("contents"))
+        locs = item.get("locations") or []
+        loc = locs[0].get("name") if locs else None
+        cats = item.get("categories") or []
+        dept = cats[0].get("name") if cats else None
+        landing = (item.get("refs") or {}).get("landing_page")
+        posted = _date(item.get("publication_date"))
+        normalized.append(Job(
+            job_id=_job_id("muse", jid),
+            source_job_id=jid,
+            source="muse",
+            company=cname,
+            title=title,
+            location=loc,
+            description=desc,
+            description_summary=_summary(desc, title, cname),
+            department=dept,
+            job_url=landing,
+            apply_url=landing,
+            posted_at=posted,
+            collected_at=collected_at,
+        ))
+    return normalized
+
+
 def deduplicate(jobs: Iterable[Job]) -> list[Job]:
     unique: dict[tuple[str, str], Job] = {}
     for job in jobs:
         unique[(job.source, job.source_job_id)] = job
-    return list(unique.values())
+    return list(unique.values())

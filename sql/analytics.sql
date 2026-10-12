@@ -67,3 +67,43 @@ SELECT
 FROM jobs
 GROUP BY workplace_type
 ORDER BY job_count DESC;
+
+-- 7. Phase 5: Top Skill Co-occurrence Pairs (Common Skill Combinations)
+SELECT 
+    s1.name AS skill_a,
+    s2.name AS skill_b,
+    COUNT(*) AS co_occurrence_count
+FROM job_skills js1
+JOIN job_skills js2 ON js1.job_id = js2.job_id AND js1.skill_id < js2.skill_id
+JOIN skills s1 ON js1.skill_id = s1.skill_id
+JOIN skills s2 ON js2.skill_id = s2.skill_id
+GROUP BY s1.name, s2.name
+ORDER BY co_occurrence_count DESC
+LIMIT 15;
+
+-- 8. Phase 5: Skill Demand by Top Company
+SELECT 
+    c.name AS company_name,
+    s.name AS top_skill,
+    COUNT(js.job_id) AS skill_demand_count
+FROM companies c
+JOIN jobs j ON c.company_id = j.company_id
+JOIN job_skills js ON j.job_id = js.job_id
+JOIN skills s ON js.skill_id = s.skill_id
+GROUP BY c.name, s.name
+ORDER BY skill_demand_count DESC
+LIMIT 15;
+
+-- 9. Phase 5: Historical Skill Snapshots / Stability Analysis
+SELECT 
+    s.name AS skill_name,
+    COUNT(DISTINCT j.job_id) AS current_jobs,
+    COUNT(DISTINCT sn.snapshot_id) AS historical_observations
+FROM skills s
+JOIN job_skills js ON s.skill_id = js.skill_id
+JOIN jobs j ON js.job_id = j.job_id
+LEFT JOIN job_snapshots sn ON j.job_id = sn.job_id
+GROUP BY s.name
+ORDER BY current_jobs DESC
+LIMIT 15;
+

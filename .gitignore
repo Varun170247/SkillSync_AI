@@ -1,8 +1,19 @@
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 .pytest_cache/
 *.py[cod]
-data/raw/**/*.json
-data/normalized/jobs.jsonl
-data/consumed/*.jsonl
+
+# Local runtime data
+data/raw/**/*
+!data/raw/**/.gitkeep
+data/normalized/**/*
+!data/normalized/**/.gitkeep
+data/consumed/**/*
+!data/consumed/**/.gitkeep
+data/batch_analytics/
+data/checkpoints/
+data/**/*.json*
+data/**/*.gz

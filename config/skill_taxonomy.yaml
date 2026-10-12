@@ -1,0 +1,281 @@
+# SkillSync AI - Extensible Skill Taxonomy Configuration
+# Phase 5: NLP and Skill Intelligence
+
+version: "1.0.0"
+
+skills:
+  # Programming Languages
+  - name: Python
+    normalized: python
+    category: Programming Languages
+    aliases: [python, py]
+    patterns: ['\bpython\b', '\bpy\b']
+
+  - name: SQL
+    normalized: sql
+    category: Programming Languages
+    aliases: [sql]
+    patterns: ['\bsql\b']
+
+  - name: JavaScript
+    normalized: javascript
+    category: Programming Languages
+    aliases: [javascript, js]
+    patterns: ['\bjavascript\b', '\bjs\b']
+
+  - name: TypeScript
+    normalized: typescript
+    category: Programming Languages
+    aliases: [typescript, ts]
+    patterns: ['\btypescript\b', '\bts\b']
+
+  - name: Go
+    normalized: golang
+    category: Programming Languages
+    aliases: [golang, go]
+    patterns: ['\bgolang\b', '\bGo\s+(?:language|code|developer|backend)\b']
+
+  - name: Java
+    normalized: java
+    category: Programming Languages
+    aliases: [java]
+    patterns: ['\bjava\b(?!\s*script)']
+
+  - name: C++
+    normalized: cpp
+    category: Programming Languages
+    aliases: [c++, cpp]
+    patterns: ['\bc\+\+\b', '\bcpp\b']
+
+  - name: C#
+    normalized: csharp
+    category: Programming Languages
+    aliases: [c#, csharp]
+    patterns: ['\bc#\b', '\bc\s*sharp\b']
+
+  - name: Rust
+    normalized: rust
+    category: Programming Languages
+    aliases: [rust]
+    patterns: ['\brust\b']
+
+  - name: Ruby
+    normalized: ruby
+    category: Programming Languages
+    aliases: [ruby]
+    patterns: ['\bruby\b']
+
+  - name: Scala
+    normalized: scala
+    category: Programming Languages
+    aliases: [scala]
+    patterns: ['\bscala\b']
+
+  # Cloud & Infrastructure
+  - name: AWS
+    normalized: aws
+    category: Cloud & Infrastructure
+    aliases: [aws, amazon web services]
+    patterns: ['\baws\b', '\bamazon\s+web\s+services\b']
+
+  - name: Azure
+    normalized: azure
+    category: Cloud & Infrastructure
+    aliases: [azure]
+    patterns: ['\bazure\b']
+
+  - name: GCP
+    normalized: gcp
+    category: Cloud & Infrastructure
+    aliases: [gcp, google cloud]
+    patterns: ['\bgcp\b', '\bgoogle\s+cloud\b']
+
+  - name: Docker
+    normalized: docker
+    category: Cloud & Infrastructure
+    aliases: [docker]
+    patterns: ['\bdocker\b']
+
+  - name: Kubernetes
+    normalized: kubernetes
+    category: Cloud & Infrastructure
+    aliases: [kubernetes, k8s]
+    patterns: ['\bkubernetes\b', '\bk8s\b']
+
+  - name: Terraform
+    normalized: terraform
+    category: Cloud & Infrastructure
+    aliases: [terraform]
+    patterns: ['\bterraform\b']
+
+  - name: Linux
+    normalized: linux
+    category: Cloud & Infrastructure
+    aliases: [linux]
+    patterns: ['\blinux\b']
+
+  - name: CI/CD
+    normalized: cicd
+    category: Cloud & Infrastructure
+    aliases: [cicd, ci/cd, continuous integration]
+    patterns: ['\bci/cd\b', '\bcontinuous\s+integration\b']
+
+  # Big Data & Streaming
+  - name: Apache Kafka
+    normalized: kafka
+    category: Data Engineering
+    aliases: [kafka, apache kafka]
+    patterns: ['\bkafka\b']
+
+  - name: Apache Spark
+    normalized: spark
+    category: Data Engineering
+    aliases: [spark, pyspark, apache spark]
+    patterns: ['\bspark\b', '\bpyspark\b']
+
+  - name: Apache Airflow
+    normalized: airflow
+    category: Data Engineering
+    aliases: [airflow, apache airflow]
+    patterns: ['\bairflow\b']
+
+  - name: Snowflake
+    normalized: snowflake
+    category: Data Engineering
+    aliases: [snowflake]
+    patterns: ['\bsnowflake\b']
+
+  - name: Databricks
+    normalized: databricks
+    category: Data Engineering
+    aliases: [databricks]
+    patterns: ['\bdatabricks\b']
+
+  - name: dbt
+    normalized: dbt
+    category: Data Engineering
+    aliases: [dbt]
+    patterns: ['\bdbt\b']
+
+  - name: Pandas
+    normalized: pandas
+    category: Data Engineering
+    aliases: [pandas]
+    patterns: ['\bpandas\b']
+
+  # Databases & Storage
+  - name: PostgreSQL
+    normalized: postgresql
+    category: Databases
+    aliases: [postgresql, postgres, pgsql]
+    patterns: ['\bpostgres\b', '\bpostgresql\b', '\bpgsql\b']
+
+  - name: MySQL
+    normalized: mysql
+    category: Databases
+    aliases: [mysql]
+    patterns: ['\bmysql\b']
+
+  - name: Redis
+    normalized: redis
+    category: Databases
+    aliases: [redis]
+    patterns: ['\bredis\b']
+
+  - name: MongoDB
+    normalized: mongodb
+    category: Databases
+    aliases: [mongodb, mongo]
+    patterns: ['\bmongodb\b', '\bmongo\b']
+
+  - name: OpenSearch
+    normalized: opensearch
+    category: Databases
+    aliases: [opensearch]
+    patterns: ['\bopensearch\b']
+
+  - name: Elasticsearch
+    normalized: elasticsearch
+    category: Databases
+    aliases: [elasticsearch]
+    patterns: ['\belasticsearch\b']
+
+  # AI, ML & RAG
+  - name: Machine Learning
+    normalized: machine_learning
+    category: AI & Machine Learning
+    aliases: [machine learning, ml]
+    patterns: ['\bmachine learning\b', '\bml\b']
+
+  - name: Deep Learning
+    normalized: deep_learning
+    category: AI & Machine Learning
+    aliases: [deep learning]
+    patterns: ['\bdeep learning\b']
+
+  - name: PyTorch
+    normalized: pytorch
+    category: AI & Machine Learning
+    aliases: [pytorch]
+    patterns: ['\bpytorch\b']
+
+  - name: TensorFlow
+    normalized: tensorflow
+    category: AI & Machine Learning
+    aliases: [tensorflow]
+    patterns: ['\btensorflow\b']
+
+  - name: NLP
+    normalized: nlp
+    category: AI & Machine Learning
+    aliases: [nlp, natural language processing]
+    patterns: ['\bnlp\b', '\bnatural language processing\b']
+
+  - name: LLM
+    normalized: llm
+    category: AI & Machine Learning
+    aliases: [llm, large language models]
+    patterns: ['\bllms?\b', '\blarge language models?\b']
+
+  - name: RAG
+    normalized: rag
+    category: AI & Machine Learning
+    aliases: [rag, retrieval augmented generation]
+    patterns: ['\brag\b', '\bretrieval[- ]augmented generation\b']
+
+  - name: Qdrant
+    normalized: qdrant
+    category: AI & Machine Learning
+    aliases: [qdrant]
+    patterns: ['\bqdrant\b']
+
+  # Web & Architecture
+  - name: React
+    normalized: react
+    category: Frontend & Web
+    aliases: [react, reactjs]
+    patterns: ['\breact\b(?!\s*native)', '\breactjs\b']
+
+  - name: REST API
+    normalized: rest_api
+    category: API & Backend
+    aliases: [rest, rest api, restful api]
+    patterns: ['\brest(?:ful)?\s+apis?\b', '\brest\b']
+
+  - name: GraphQL
+    normalized: graphql
+    category: API & Backend
+    aliases: [graphql]
+    patterns: ['\bgraphql\b']
+
+  - name: Microservices
+    normalized: microservices
+    category: Architecture
+    aliases: [microservices, microservice]
+    patterns: ['\bmicroservices?\b']
+
+  - name: FastAPI
+    normalized: fastapi
+    category: API & Backend
+    aliases: [fastapi]
+    patterns: ['\bfastapi\b']
